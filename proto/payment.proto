@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package payment;
+
+service PaymentService {
+    rpc ProcessPayment (PaymentRequest) returns (PaymentResponse);
+    rpc GetPayment (PaymentLookupRequest) returns (PaymentResponse);
+}
+
+message PaymentRequest {
+    string order_id = 1;
+    string customer_id = 2;
+    float amount = 3;
+}
+
+message PaymentLookupRequest {
+    string transaction_id = 1;
+}
+
+message PaymentResponse {
+    string transaction_id = 1;
+    string status = 2;
+}

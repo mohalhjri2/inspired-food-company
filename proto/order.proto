@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package order;
+
+import "datastore.proto";
+
+service OrderService {
+    rpc CreateOrder (CreateOrderRequest) returns (OrderResponse);
+    rpc GetOrder (GetOrderRequest) returns (Order);
+    rpc UpdateOrder (UpdateOrderRequest) returns (OrderResponse);
+    rpc DeleteOrder (GetOrderRequest) returns (OrderResponse);
+    rpc ListOrders (Empty) returns (OrderList);
+}
+
+message CreateOrderRequest {
+    string user_id = 1;
+    string restaurant_id = 2;
+    repeated datastore.Item items = 3;
+}
+
+message GetOrderRequest {
+    string order_id = 1;
+}
+
+message UpdateOrderRequest {
+    string order_id = 1;
+    string user_id = 2;
+    string restaurant_id = 3;
+    repeated datastore.Item items = 4;
+    string status = 5;
+}
+
+message OrderResponse {
+    bool success = 1;
+    string message = 2;
+    string order_id = 3;
+}
+
+message Order {
+    string order_id = 1;
+    string user_id = 2;
+    string restaurant_id = 3;
+    repeated datastore.Item items = 4;
+    string status = 5;
+}
+
+message OrderList {
+    repeated Order orders = 1;
+}
+
+message Empty {}

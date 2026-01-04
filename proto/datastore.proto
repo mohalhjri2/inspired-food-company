@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package datastore;
+
+service DatastoreService {
+    rpc AddItem (Item) returns (ItemResponse);
+    rpc GetItem (GetItemRequest) returns (Item);
+    rpc UpdateItem (Item) returns (ItemResponse);
+    rpc DeleteItem (GetItemRequest) returns (ItemResponse);
+    rpc ListItems (Empty) returns (ItemList);
+}
+
+message Item {
+    string item_id = 1;
+    string name = 2;
+    string description = 3;
+    float price = 4;
+}
+
+message GetItemRequest {
+    string item_id = 1;
+}
+
+message ItemResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message ItemList {
+    repeated Item items = 1;
+}
+
+message Empty {}

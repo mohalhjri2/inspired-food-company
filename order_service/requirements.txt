@@ -1,0 +1,4 @@
+# order_service/requirements.txt
+grpcio
+grpcio-tools
+protobuf

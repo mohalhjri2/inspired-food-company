@@ -1,0 +1,51 @@
+services:
+  order-service:
+    build: ./order_service
+    container_name: order-service
+    ports:
+      - "50053:50053"
+    depends_on:
+      - datastore-service
+    volumes:
+      - ./order_service:/app
+    command: ["python", "app.py"]
+
+  restaurant-service:
+    build: ./restaurant_service
+    container_name: restaurant-service
+    ports:
+      - "50051:50051"
+    volumes:
+      - ./restaurant_service:/app
+    command: ["python", "app.py"]
+
+  payment-service:
+    build: ./payment_service
+    container_name: payment-service
+    ports:
+      - "50052:50052"
+    depends_on:
+      - order-service
+    volumes:
+      - ./payment_service:/app
+    command: ["python", "app.py"]
+
+  delivery-service:
+    build: ./delivery_service
+    container_name: delivery-service
+    ports:
+      - "50054:50054"
+    depends_on:
+      - order-service
+    volumes:
+      - ./delivery_service:/app
+    command: ["python", "app.py"]
+
+  datastore-service:
+    build: ./datastore_service
+    container_name: datastore-service
+    ports:
+      - "50055:50055"
+    volumes:
+      - ./datastore_service:/app
+    command: ["python", "app.py"]

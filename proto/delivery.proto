@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package delivery;
+
+service DeliveryService {
+    rpc AssignDelivery (DeliveryRequest) returns (DeliveryResponse);
+    rpc GetDeliveryStatus (DeliveryStatusRequest) returns (DeliveryResponse);
+}
+
+message DeliveryRequest {
+    string order_id = 1;
+    string driver_id = 2;
+}
+
+message DeliveryStatusRequest {
+    string order_id = 1;
+}
+
+message DeliveryResponse {
+    string order_id = 1;
+    string status = 2;
+}
